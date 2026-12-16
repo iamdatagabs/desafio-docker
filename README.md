@@ -4,7 +4,7 @@ Aplicação PHP + MySQL conteinerizada com Docker Compose e balanceamento de car
 
 ## Arquitetura
 
-- **Nginx** recebe as requisições na porta `4500` do container (porta `8080` no host, por padrão) e distribui em round-robin entre três instâncias Apache/PHP.
+- **Nginx** recebe as requisições na porta `4500` do container (porta `8080` no host, por padrão) e distribui usando o algoritmo `least_conn` entre três instâncias Apache/PHP.
 - **app1, app2 e app3** executam a aplicação PHP 8.3 com a extensão MySQLi.
 - **MySQL 8.4** armazena os registros em um volume persistente.
 - O Compose aguarda o healthcheck do banco antes de iniciar as aplicações.
